@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fademaybe.github.io/rukus-website/sitemap.xml

@@ -1,0 +1,156 @@
+/* RUKUS website: game page. */
+
+/* ------------------------------------------------------------------ text beside an image */
+
+.split .grid { row-gap: 2.5rem; align-items: start; }
+.split__text { grid-column: 1 / span 5; }
+.split__text h2 { margin-bottom: 1.5rem; }
+.split__text p { max-width: 46ch; }
+.split__media { grid-column: 7 / -1; }
+
+.split--reverse .split__media { grid-column: 1 / span 6; grid-row: 1; }
+.split--reverse .split__text { grid-column: 8 / -1; grid-row: 1; }
+
+@media (max-width: 899px) {
+  .split__text, .split__media,
+  .split--reverse .split__text, .split--reverse .split__media { grid-column: 1 / -1; grid-row: auto; }
+}
+
+/* ------------------------------------------------------------------ survivor and monster table */
+
+.compare {
+  width: 100%;
+  margin-top: 2.25rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.compare th, .compare td {
+  padding: 0.8rem 1rem 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.compare thead th {
+  padding-top: 0;
+  border-bottom-color: var(--line-strong);
+  color: var(--ink);
+  font-weight: 650;
+}
+.compare tbody th {
+  width: 22%;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.compare td:last-child { padding-right: 0; }
+
+/* ------------------------------------------------------------------ rounds */
+
+.rules__head { grid-column: 1 / span 4; }
+.rules__head p { margin-top: 1.25rem; max-width: 32ch; }
+
+.rules__list { grid-column: 6 / -1; margin: 0; }
+
+.rules__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0.35rem var(--gap);
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.rules__row:last-child { border-bottom: 1px solid var(--line); }
+.rules__row dt { color: var(--ink); font-weight: 650; }
+.rules__row dd { margin: 0; }
+
+@media (max-width: 1099px) {
+  .rules__head { grid-column: 1 / -1; margin-bottom: 2.25rem; }
+  .rules__list { grid-column: 1 / -1; }
+}
+@media (max-width: 559px) {
+  .rules__row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ------------------------------------------------------------------ momentum: a statement, not a card */
+
+.momentum .grid { row-gap: 2rem; }
+
+.momentum__title {
+  grid-column: 1 / span 10;
+  font-size: clamp(2.1rem, 1.2rem + 3.6vw, 4.75rem);
+  font-weight: 740;
+  font-stretch: 78%;
+  line-height: 0.98;
+}
+
+.momentum__text {
+  grid-column: 5 / span 7;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem var(--gap);
+}
+.momentum__text p + p { margin-top: 0; }
+
+@media (max-width: 899px) {
+  .momentum__title, .momentum__text { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  .momentum__text { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ------------------------------------------------------------------ playing together */
+
+.together__grid { row-gap: 2rem; }
+.together__title { grid-column: 1 / span 4; }
+.together__col { grid-column: span 4; }
+.together__col h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.25rem;
+  font-stretch: 86%;
+  line-height: 1.2;
+}
+.together__col p + h3 { margin-top: 2rem; }
+
+@media (max-width: 1099px) {
+  .together__title { grid-column: 1 / -1; }
+  .together__col { grid-column: span 6; }
+}
+@media (max-width: 699px) {
+  .together__col { grid-column: 1 / -1; }
+}
+
+/* Images in one row at a shared height: each grows in proportion to its aspect ratio. */
+.strip {
+  display: flex;
+  gap: var(--gap);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.strip .figure { flex: var(--ratio) 1 0%; min-width: 0; }
+
+@media (max-width: 699px) {
+  .strip { flex-direction: column; }
+  .strip .figure { flex: none; }
+}
+
+/* ------------------------------------------------------------------ maps */
+
+.maps__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 2rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.maps__grid { row-gap: 3rem; }
+.map { grid-column: span 6; }
+.map h3 {
+  margin-top: 1.25rem;
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.25rem);
+  font-stretch: 78%;
+}
+.map p { margin-top: 0.6rem; max-width: 44ch; }
+.map .text-link { display: inline-block; margin-top: 0.9rem; }
+
+@media (max-width: 759px) {
+  .map { grid-column: 1 / -1; }
+}

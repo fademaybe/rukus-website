@@ -1,0 +1,40 @@
+/* RUKUS website: media page. The gallery markup is generated from content/media.json by tools/site.py. */
+
+.gallery__group { padding-top: clamp(3.5rem, 7vw, 5.5rem); }
+
+.gallery__intro {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 0.75rem;
+  align-items: baseline;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+.gallery__intro h2 {
+  grid-column: 1 / span 4;
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.25rem);
+  font-stretch: 78%;
+}
+.gallery__intro p { grid-column: 5 / span 6; max-width: 52ch; color: var(--ink-muted); }
+
+@media (max-width: 759px) {
+  .gallery__intro h2, .gallery__intro p { grid-column: 1 / -1; }
+}
+
+.gallery__items--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3vw, 2.5rem) var(--gap);
+}
+
+.gallery__items--single .figure { max-width: 46rem; }
+
+/* Images in one row at a shared height: each grows in proportion to its aspect ratio. */
+.gallery__items--row { display: flex; gap: var(--gap); max-width: 48rem; }
+.gallery__items--row .figure { flex: var(--ratio) 1 0%; min-width: 0; }
+
+@media (max-width: 699px) {
+  .gallery__items--grid { grid-template-columns: minmax(0, 1fr); }
+  .gallery__items--row { flex-direction: column; }
+  .gallery__items--row .figure { flex: none; }
+}

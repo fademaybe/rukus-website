@@ -1,0 +1,172 @@
+{
+  "groups": [
+    {
+      "id": "key-art",
+      "title": "Key art",
+      "text": "The artwork behind the RUKUS app icon, rendered in the game engine.",
+      "layout": "single",
+      "items": [
+        {
+          "id": "key-art/hollowpoint-chase",
+          "place": "Key art",
+          "caption": "Survivors on Hollowpoint’s main street, with the monster close behind.",
+          "alt": "Three survivors, one red and two green, run toward the viewer down a street in Hollowpoint while the dark, scarred monster follows with its arms raised."
+        }
+      ]
+    },
+    {
+      "id": "underpark",
+      "title": "Underpark",
+      "text": "A five-level underground car park, joined by ramps, stairwells and a freight elevator.",
+      "layout": "grid",
+      "items": [
+        {
+          "id": "underpark/entrance-checkpoint",
+          "place": "Underpark",
+          "caption": "The security checkpoint in the entrance tunnel, level B1.",
+          "alt": "A dim underground entrance tunnel with a security booth, a raised red-and-white barrier and STOP painted on the concrete."
+        },
+        {
+          "id": "underpark/the-hollow",
+          "place": "Underpark",
+          "caption": "The Hollow, seen from level B3.",
+          "alt": "Yellow safety railings around an opening in a car park floor, with scaffolding and shelving in the gloom behind."
+        },
+        {
+          "id": "underpark/freight-elevator",
+          "place": "Underpark",
+          "caption": "The freight elevator on level B2.",
+          "alt": "Freight elevator doors framed in yellow-and-black hazard stripes, with a traffic cone in front and pillars banded in green on either side."
+        },
+        {
+          "id": "underpark/parked-row",
+          "place": "Underpark",
+          "caption": "Parked cars on level B2.",
+          "alt": "A van and a row of cars parked between concrete pillars on a dark car park level."
+        },
+        {
+          "id": "underpark/tow-truck",
+          "place": "Underpark",
+          "caption": "A tow truck parked between the pillars.",
+          "alt": "A yellow tow truck parked beside a concrete pillar under a low ceiling, with yellow lane markings on the floor."
+        },
+        {
+          "id": "underpark/collapsed-tunnel",
+          "place": "Underpark",
+          "caption": "Level B5, the lowest floor.",
+          "alt": "A very dark car park level with purple-banded pillars, a parked car and a faint red light, with B5 painted on a pillar."
+        }
+      ]
+    },
+    {
+      "id": "hollowpoint",
+      "title": "Hollowpoint",
+      "text": "An emergency-response training town built inside an enormous enclosed hall.",
+      "layout": "grid",
+      "items": [
+        {
+          "id": "hollowpoint/main-street",
+          "place": "Hollowpoint",
+          "caption": "Main street.",
+          "alt": "A street of two-storey shopfronts with striped awnings and a parked red car, under the steel trusses of the hall’s roof."
+        },
+        {
+          "id": "hollowpoint/overview",
+          "place": "Hollowpoint",
+          "caption": "The town from a raised platform inside the hall.",
+          "alt": "A high view across Hollowpoint’s streets and buildings, with stairs and a platform in the foreground and yellow roof trusses above."
+        },
+        {
+          "id": "hollowpoint/residential-roofs",
+          "place": "Hollowpoint",
+          "caption": "Rooftops on the residential streets.",
+          "alt": "Looking down from a rooftop at small houses, a timber training frame and a road with a parked car."
+        },
+        {
+          "id": "hollowpoint/catwalk-ring",
+          "place": "Hollowpoint",
+          "caption": "The catwalk that runs around the hall.",
+          "alt": "A steel mesh catwalk with yellow railings running along the hall wall, high above the town."
+        },
+        {
+          "id": "hollowpoint/walkway",
+          "place": "Hollowpoint",
+          "caption": "A walkway crossing above the avenue.",
+          "alt": "A long mesh walkway with yellow railings stretching toward the far end of the hall, above rooftops."
+        },
+        {
+          "id": "hollowpoint/crossroads",
+          "place": "Hollowpoint",
+          "caption": "The crossroads and lookout tower.",
+          "alt": "A crossroads with traffic lights, a yellow lookout tower and a concrete parking structure."
+        }
+      ]
+    },
+    {
+      "id": "lobby",
+      "title": "The lobby",
+      "text": "Where players wait between rounds: a building you move through with your arms.",
+      "layout": "grid",
+      "items": [
+        {
+          "id": "lobby/map-vote",
+          "place": "Lobby",
+          "caption": "The map vote. Each screen shows a map and its votes.",
+          "alt": "Three wall screens showing Hollowpoint, Underpark and an empty slot, each with a vote count, beneath a large display reading Waiting for next round."
+        },
+        {
+          "id": "lobby/hall",
+          "place": "Lobby",
+          "caption": "The main hall, with signs to the voting room and the shop.",
+          "alt": "A grey hall with a round platform, a row of standing terminals and hanging signs pointing to the voting room and the shop."
+        },
+        {
+          "id": "lobby/shop",
+          "place": "Lobby",
+          "caption": "The shop, where cosmetics are on display.",
+          "alt": "A shop with a wooden floor and display stands holding hats and a traffic cone."
+        },
+        {
+          "id": "lobby/terminal",
+          "place": "Lobby",
+          "caption": "A lobby computer, used to join rooms and change settings.",
+          "alt": "Close-up of a beige computer screen showing the RUKUS terminal’s Room menu: join a public room, join a private room by code, or leave."
+        }
+      ]
+    },
+    {
+      "id": "posters",
+      "title": "RUKUS CORP posters",
+      "text": "In-world posters from the lobby walls.",
+      "layout": "row",
+      "items": [
+        {
+          "id": "posters/workplace-safety",
+          "place": "RUKUS CORP",
+          "caption": "“Safety starts with you.”",
+          "alt": "A poster reading Safety starts with you. Stay alert. Wear approved gear. Report hazards immediately. A red survivor in a yellow hard hat scratches its head."
+        },
+        {
+          "id": "posters/recruitment",
+          "place": "RUKUS CORP",
+          "caption": "“Yes, you! You can make a change.”",
+          "alt": "A poster reading Yes, you! You can make a change. Join Rukus Corp today. A green survivor points at the viewer."
+        }
+      ]
+    },
+    {
+      "id": "characters",
+      "title": "Survivor and monster",
+      "text": "A survivor beside the monster, for scale.",
+      "layout": "single",
+      "items": [
+        {
+          "id": "characters/survivor-and-monster",
+          "place": "Characters",
+          "caption": "A survivor beside the monster.",
+          "alt": "A small green survivor beside the monster, a much larger dark ape with a scar running down its face, against a plain grey backdrop."
+        }
+      ]
+    }
+  ]
+}

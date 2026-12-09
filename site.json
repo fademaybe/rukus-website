@@ -1,0 +1,13 @@
+{
+  "name": "RUKUS",
+  "url": "https://fademaybe.github.io/rukus-website/",
+  "ogImage": "assets/og/rukus-og.jpg",
+  "ogImageAlt": "The RUKUS logo beside key art of survivors running down a street, with the monster close behind them.",
+  "nav": [
+    { "label": "Home", "href": "" },
+    { "label": "Game", "href": "game/" },
+    { "label": "Media", "href": "media/" },
+    { "label": "Support", "href": "support/" }
+  ],
+  "updatesLabel": "Updates"
+}

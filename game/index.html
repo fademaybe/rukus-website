@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How RUKUS plays — RUKUS</title>
+  <meta name="description" content="How RUKUS works: arm-powered survivors, a player-controlled monster, short rounds against the clock, momentum, proximity voice chat and the maps in development.">
+  <!-- site:head -->
+  <meta name="theme-color" content="#0d0d0c">
+  <link rel="canonical" href="https://fademaybe.github.io/rukus-website/game/">
+  <meta property="og:url" content="https://fademaybe.github.io/rukus-website/game/">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../assets/icons/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RUKUS">
+  <meta property="og:title" content="How RUKUS plays — RUKUS">
+  <meta property="og:description" content="How RUKUS works: arm-powered survivors, a player-controlled monster, short rounds against the clock, momentum, proximity voice chat and the maps in development.">
+  <meta property="og:image" content="https://fademaybe.github.io/rukus-website/assets/og/rukus-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The RUKUS logo beside key art of survivors running down a street, with the monster close behind them.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="../assets/js/site.js" defer></script>
+  <!-- /site:head -->
+  <link rel="stylesheet" href="../assets/css/game.css">
+  <script src="../assets/js/viewer.js" defer></script>
+</head>
+<body class="page-game">
+  <!-- site:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="site-header__brand" href="../">
+        <img src="../assets/brand/rukus-logo-light-320.png" width="116" height="31" alt="RUKUS">
+      </a>
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../game/" aria-current="page">Game</a></li>
+          <li><a href="../media/">Media</a></li>
+          <li><a href="../support/">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- /site:header -->
+  <main id="main">
+    <header class="page-head">
+      <div class="container grid">
+        <div class="page-head__text enter">
+          <h1 class="display">How RUKUS plays</h1>
+          <p class="lead page-head__lead">One player is the monster. Up to 20 others are survivors, moving with nothing but their arms. The round ends when the timer does, or when nobody is left.</p>
+        </div>
+        <div class="page-head__note">
+          <p class="status">In development</p>
+          <p class="small muted">This page describes RUKUS as it’s designed. Features and details may change before release, and not everything here is in the current build.</p>
+        </div>
+      </div>
+      <nav class="container page-index" aria-label="On this page">
+        <ul>
+          <li><a href="#survivors">Survivors</a></li>
+          <li><a href="#monster">The monster</a></li>
+          <li><a href="#rounds">Rounds</a></li>
+          <li><a href="#momentum">Momentum</a></li>
+          <li><a href="#together">Playing together</a></li>
+          <li><a href="#maps">Maps</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="section split" id="survivors" aria-labelledby="survivors-title">
+      <div class="container grid">
+        <div class="split__text">
+          <h2 class="title" id="survivors-title">Survivors move with their arms</h2>
+          <p>There’s no thumbstick walking. Survivors have no legs, so you get around the way they would: put your hands on the ground and push. Swing your arms to run, grab a wall to climb it, and throw yourself off a ledge to jump.</p>
+          <p>Survivors are smaller than the monster, turn faster and climb faster. Staying alive is about using that: changing direction, getting up high, and never running in a straight line for long.</p>
+          <p class="small muted">For comfort, snap or smooth turning is available on the right thumbstick.</p>
+        </div>
+        <div class="split__media">
+          <!-- site:figure id="hollowpoint/residential-roofs" sizes="(min-width: 900px) 56vw, 100vw" -->
+          <figure class="figure" style="--ratio: 1.7778">
+            <a class="figure__link" href="../assets/img/hollowpoint/residential-roofs-1280.jpg" data-viewer data-caption="Hollowpoint: Rooftops on the residential streets.">
+            <span class="visually-hidden">View full size: </span>
+              <picture>
+                <source type="image/avif" srcset="../assets/img/hollowpoint/residential-roofs-640.avif 640w, ../assets/img/hollowpoint/residential-roofs-1280.avif 1280w" sizes="(min-width: 900px) 56vw, 100vw">
+                <img src="../assets/img/hollowpoint/residential-roofs-1280.jpg" srcset="../assets/img/hollowpoint/residential-roofs-640.jpg 640w, ../assets/img/hollowpoint/residential-roofs-1280.jpg 1280w" sizes="(min-width: 900px) 56vw, 100vw" width="1280" height="720" alt="Looking down from a rooftop at small houses, a timber training frame and a road with a parked car." loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <figcaption><span class="figure__place">Hollowpoint</span> Rooftops on the residential streets.</figcaption>
+          </figure>
+          <!-- /site:figure -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section split split--reverse" id="monster" aria-labelledby="monster-title">
+      <div class="container grid">
+        <div class="split__media">
+          <!-- site:figure id="characters/survivor-and-monster" sizes="(min-width: 900px) 46vw, 100vw" -->
+          <figure class="figure" style="--ratio: 1.3333">
+            <a class="figure__link" href="../assets/img/characters/survivor-and-monster-960.jpg" data-viewer data-caption="Characters: A survivor beside the monster.">
+            <span class="visually-hidden">View full size: </span>
+              <picture>
+                <source type="image/avif" srcset="../assets/img/characters/survivor-and-monster-640.avif 640w, ../assets/img/characters/survivor-and-monster-960.avif 960w" sizes="(min-width: 900px) 46vw, 100vw">
+                <img src="../assets/img/characters/survivor-and-monster-960.jpg" srcset="../assets/img/characters/survivor-and-monster-640.jpg 640w, ../assets/img/characters/survivor-and-monster-960.jpg 960w" sizes="(min-width: 900px) 46vw, 100vw" width="960" height="720" alt="A small green survivor beside the monster, a much larger dark ape with a scar running down its face, against a plain grey backdrop." loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <figcaption><span class="figure__place">Characters</span> A survivor beside the monster.</figcaption>
+          </figure>
+          <!-- /site:figure -->
+        </div>
+        <div class="split__text">
+          <h2 class="title" id="monster-title">One of you is the monster</h2>
+          <p>The monster is a player too. It’s far bigger than a survivor, faster on open ground, and can climb almost anything it can reach. It hunts with its hands: punching, grabbing and throwing. One good hit can end a survivor’s round.</p>
+          <p>It isn’t better at everything. It needs room to turn and climbs more slowly, so the chase is about more than speed.</p>
+          <table class="compare">
+            <caption class="visually-hidden">How survivors and the monster compare</caption>
+            <thead>
+              <tr><td></td><th scope="col">Survivor</th><th scope="col">Monster</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Speed</th><td>Slower to reach full speed, and keeps it longer</td><td>Higher top speed, reached sooner and lost sooner</td></tr>
+              <tr><th scope="row">Turning</th><td>Changes direction quickly</td><td>Has to slow down for tight turns</td></tr>
+              <tr><th scope="row">Climbing</th><td>Climbs faster</td><td>Climbs almost anything, one-handed, but more slowly</td></tr>
+              <tr><th scope="row">Attacks</th><td>None: running is the only defence</td><td>Punches, grabs and throws</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section rules" id="rounds" aria-labelledby="rounds-title">
+      <div class="container grid">
+        <div class="rules__head">
+          <h2 class="title" id="rounds-title">Rounds are short</h2>
+          <p>A round lasts a few minutes. Nothing to repair, collect or unlock: the only goal is to be alive at the end.</p>
+        </div>
+        <dl class="rules__list">
+          <div class="rules__row">
+            <dt>Who plays</dt>
+            <dd>One monster and up to 20 survivors. In public matches the monster is picked at random each round.</dd>
+          </div>
+          <div class="rules__row">
+            <dt>Survivors win</dt>
+            <dd>Each on their own, by still being alive when the timer runs out. There are no generators to fix, keys to find or tasks to finish.</dd>
+          </div>
+          <div class="rules__row">
+            <dt>The monster wins</dt>
+            <dd>By eliminating every survivor before time is up.</dd>
+          </div>
+          <div class="rules__row">
+            <dt>Between rounds</dt>
+            <dd>Everyone returns to the lobby for a short break and votes on the next map. Then the next round starts.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section momentum" id="momentum" aria-labelledby="momentum-title">
+      <div class="container grid">
+        <h2 class="momentum__title" id="momentum-title">Speed is something you build, and something you can lose.</h2>
+        <div class="momentum__text">
+          <p>Every push adds speed, and it carries on for a few seconds after you stop pushing. A clean line across the rooftops builds into real pace; a missed jump or a wall in the wrong place costs it.</p>
+          <p>Survivors hold their momentum longer and can turn sharply without losing much of it. The monster is faster in a straight line, so the best escape is rarely a straight line.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section together" id="together" aria-labelledby="together-title">
+      <div class="container">
+        <div class="grid together__grid">
+          <h2 class="title together__title" id="together-title">Playing together</h2>
+          <div class="together__col">
+            <h3>Proximity voice</h3>
+            <p>Voice chat works in the lobby and in matches. Voices come from where players are and fade with distance, so the people you hear are the people near you. Mouths move when their players talk: the louder the voice, the wider they open.</p>
+            <p>The mic is open by default. You can switch to push-to-talk, mute yourself, or mute any other player.</p>
+          </div>
+          <div class="together__col">
+            <h3>A lobby you move through</h3>
+            <p>Between rounds, the lobby is a place rather than a menu. You get around it with your arms like everywhere else, and use it by touching panels, buttons and terminals: vote on the next map, change your look, visit the shop.</p>
+            <h3>Your look</h3>
+            <p>Choose your fur colour from 1,000 combinations, for free, and add cosmetics for your head, face, neck, body and hands, plus a badge. Cosmetics change how you look, never how you play.</p>
+          </div>
+        </div>
+        <div class="strip">
+          <!-- site:figure id="lobby/hall" sizes="(min-width: 900px) 40vw, 100vw" -->
+          <figure class="figure" style="--ratio: 1.6000">
+            <a class="figure__link" href="../assets/img/lobby/hall-1600.jpg" data-viewer data-caption="Lobby: The main hall, with signs to the voting room and the shop.">
+            <span class="visually-hidden">View full size: </span>
+              <picture>
+                <source type="image/avif" srcset="../assets/img/lobby/hall-800.avif 800w, ../assets/img/lobby/hall-1600.avif 1600w" sizes="(min-width: 900px) 40vw, 100vw">
+                <img src="../assets/img/lobby/hall-1600.jpg" srcset="../assets/img/lobby/hall-800.jpg 800w, ../assets/img/lobby/hall-1600.jpg 1600w" sizes="(min-width: 900px) 40vw, 100vw" width="1600" height="1000" alt="A grey hall with a round platform, a row of standing terminals and hanging signs pointing to the voting room and the shop." loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <figcaption><span class="figure__place">Lobby</span> The main hall, with signs to the voting room and the shop.</figcaption>
+          </figure>
+          <!-- /site:figure -->
+          <!-- site:figure id="lobby/shop" sizes="(min-width: 900px) 40vw, 100vw" -->
+          <figure class="figure" style="--ratio: 1.6000">
+            <a class="figure__link" href="../assets/img/lobby/shop-1600.jpg" data-viewer data-caption="Lobby: The shop, where cosmetics are on display.">
+            <span class="visually-hidden">View full size: </span>
+              <picture>
+                <source type="image/avif" srcset="../assets/img/lobby/shop-800.avif 800w, ../assets/img/lobby/shop-1600.avif 1600w" sizes="(min-width: 900px) 40vw, 100vw">
+                <img src="../assets/img/lobby/shop-1600.jpg" srcset="../assets/img/lobby/shop-800.jpg 800w, ../assets/img/lobby/shop-1600.jpg 1600w" sizes="(min-width: 900px) 40vw, 100vw" width="1600" height="1000" alt="A shop with a wooden floor and display stands holding hats and a traffic cone." loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <figcaption><span class="figure__place">Lobby</span> The shop, where cosmetics are on display.</figcaption>
+          </figure>
+          <!-- /site:figure -->
+          <!-- site:figure id="posters/workplace-safety" sizes="(min-width: 900px) 20vw, 100vw" -->
+          <figure class="figure" style="--ratio: 0.8000">
+            <a class="figure__link" href="../assets/img/posters/workplace-safety-1200.jpg" data-viewer data-caption="RUKUS CORP: “Safety starts with you.”">
+            <span class="visually-hidden">View full size: </span>
+              <picture>
+                <source type="image/avif" srcset="../assets/img/posters/workplace-safety-600.avif 600w, ../assets/img/posters/workplace-safety-1200.avif 1200w" sizes="(min-width: 900px) 20vw, 100vw">
+                <img src="../assets/img/posters/workplace-safety-1200.jpg" srcset="../assets/img/posters/workplace-safety-600.jpg 600w, ../assets/img/posters/workplace-safety-1200.jpg 1200w" sizes="(min-width: 900px) 20vw, 100vw" width="1200" height="1500" alt="A poster reading Safety starts with you. Stay alert. Wear approved gear. Report hazards immediately. A red survivor in a yellow hard hat scratches its head." loading="lazy" decoding="async">
+              </picture>
+            </a>
+            <figcaption><span class="figure__place">RUKUS CORP</span> “Safety starts with you.”</figcaption>
+          </figure>
+          <!-- /site:figure -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section maps" id="maps" aria-labelledby="maps-title">
+      <div class="container">
+        <div class="maps__head">
+          <h2 class="title" id="maps-title">Maps</h2>
+          <p class="small muted">Two maps are in development. Their layouts and visuals are still changing.</p>
+        </div>
+        <div class="grid maps__grid">
+          <article class="map" aria-labelledby="map-underpark">
+            <!-- site:figure id="underpark/the-hollow" sizes="(min-width: 760px) 48vw, 100vw" caption="" -->
+            <figure class="figure" style="--ratio: 1.7778">
+              <a class="figure__link" href="../assets/img/underpark/the-hollow-1280.jpg" data-viewer data-caption="Underpark: ">
+              <span class="visually-hidden">View full size: </span>
+                <picture>
+                  <source type="image/avif" srcset="../assets/img/underpark/the-hollow-640.avif 640w, ../assets/img/underpark/the-hollow-1280.avif 1280w" sizes="(min-width: 760px) 48vw, 100vw">
+                  <img src="../assets/img/underpark/the-hollow-1280.jpg" srcset="../assets/img/underpark/the-hollow-640.jpg 640w, ../assets/img/underpark/the-hollow-1280.jpg 1280w" sizes="(min-width: 760px) 48vw, 100vw" width="1280" height="720" alt="Yellow safety railings around an opening in a car park floor, with scaffolding and shelving in the gloom behind." loading="lazy" decoding="async">
+                </picture>
+              </a>
+            </figure>
+            <!-- /site:figure -->
+            <h3 id="map-underpark">Underpark</h3>
+            <p>A five-level underground car park, joined by ramps, stairwells and a freight elevator.</p>
+            <a class="text-link" href="../media/#underpark">Underpark captures</a>
+          </article>
+          <article class="map" aria-labelledby="map-hollowpoint">
+            <!-- site:figure id="hollowpoint/overview" sizes="(min-width: 760px) 48vw, 100vw" caption="" -->
+            <figure class="figure" style="--ratio: 1.7778">
+              <a class="figure__link" href="../assets/img/hollowpoint/overview-1280.jpg" data-viewer data-caption="Hollowpoint: ">
+              <span class="visually-hidden">View full size: </span>
+                <picture>
+                  <source type="image/avif" srcset="../assets/img/hollowpoint/overview-640.avif 640w, ../assets/img/hollowpoint/overview-1280.avif 1280w" sizes="(min-width: 760px) 48vw, 100vw">
+                  <img src="../assets/img/hollowpoint/overview-1280.jpg" srcset="../assets/img/hollowpoint/overview-640.jpg 640w, ../assets/img/hollowpoint/overview-1280.jpg 1280w" sizes="(min-width: 760px) 48vw, 100vw" width="1280" height="720" alt="A high view across Hollowpoint’s streets and buildings, with stairs and a platform in the foreground and yellow roof trusses above." loading="lazy" decoding="async">
+                </picture>
+              </a>
+            </figure>
+            <!-- /site:figure -->
+            <h3 id="map-hollowpoint">Hollowpoint</h3>
+            <p>An emergency-response training town built inside an enormous enclosed hall.</p>
+            <a class="text-link" href="../media/#hollowpoint">Hollowpoint captures</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__about">
+        <img src="../assets/brand/rukus-logo-light-320.png" width="96" height="26" alt="RUKUS" loading="lazy">
+        <p>A multiplayer VR survival-horror game, in development for Meta Quest.</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <ul>
+          <li><a href="../game/">Game</a></li>
+          <li><a href="../media/">Media</a></li>
+          <li><a href="../support/">Support</a></li>
+        </ul>
+        <ul>
+          <li><a href="../privacy/">Privacy Policy</a></li>
+          <li><a href="../terms/">Terms of Service</a> <span class="tag">Draft</span></li>
+        </ul>
+      </nav>
+      <p class="site-footer__legal">© 2026 RUKUS CORP. Meta Quest is a trademark of Meta Platforms, Inc.</p>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+</body>
+</html>

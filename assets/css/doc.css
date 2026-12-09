@@ -1,0 +1,144 @@
+/* RUKUS website: documents (Privacy Policy, Terms, updates) and the support page. */
+
+/* ------------------------------------------------------------------ document layout */
+
+.doc { padding-top: clamp(2rem, 6vw, 5rem); }
+
+.doc__layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: start;
+}
+
+.doc__head { grid-column: 1 / -1; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+.doc__kicker {
+  margin-bottom: 1rem;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.doc__kicker a { color: inherit; }
+
+.doc__title {
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
+  font-weight: 760;
+  font-stretch: 76%;
+  line-height: 0.95;
+}
+
+.doc__meta { margin-top: 1.25rem; color: var(--ink-muted); font-size: 0.9375rem; }
+
+.doc__notice {
+  grid-column: 1 / span 8;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  padding: 1.1rem 1.35rem;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-raised);
+  color: var(--ink);
+  font-size: 0.96875rem;
+  line-height: 1.6;
+}
+
+.doc__toc {
+  grid-column: 1 / span 3;
+  position: sticky;
+  top: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.doc__toc-title { margin-bottom: 0.85rem; color: var(--ink); font-weight: 650; }
+.doc__toc ol { list-style: none; display: grid; gap: 0.55rem; }
+.doc__toc a { color: var(--ink-muted); text-decoration: none; }
+.doc__toc a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); }
+
+.doc__body { grid-column: 1 / span 8; }
+.doc__toc + .doc__body { grid-column: 5 / span 8; }
+
+.doc__intro {
+  margin-bottom: 2.5rem;
+  color: var(--ink);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+}
+.doc__closing { margin-top: 2.5rem; color: var(--ink-muted); }
+
+@media (max-width: 899px) {
+  .doc__notice, .doc__toc, .doc__body, .doc__toc + .doc__body { grid-column: 1 / -1; }
+  .doc__toc {
+    position: static;
+    margin-bottom: 2.5rem;
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--line);
+  }
+  .doc__toc ol { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); column-gap: var(--gap); }
+}
+
+/* ------------------------------------------------------------------ prose */
+
+.prose { max-width: 42rem; }
+.prose section { padding-block: 1.9rem; border-top: 1px solid var(--line); }
+.prose section:first-of-type { padding-top: 0; border-top: 0; }
+.prose h2 {
+  margin-bottom: 0.9rem;
+  font-size: 1.3125rem;
+  font-weight: 680;
+  font-stretch: 88%;
+  line-height: 1.25;
+}
+.prose ul, .prose ol { margin-top: 1em; padding-left: 1.25rem; }
+.prose li + li { margin-top: 0.45rem; }
+.prose li::marker { color: var(--ink-muted); }
+.prose ul + p, .prose ol + p { margin-top: 1em; }
+.prose :target { scroll-margin-top: 1.5rem; }
+
+/* ------------------------------------------------------------------ support topics */
+
+.topics { padding-top: clamp(3rem, 6vw, 4.5rem); }
+
+.topic {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.9rem var(--gap);
+  padding-block: 2rem 2.25rem;
+  border-top: 1px solid var(--line);
+}
+.topic:last-child { border-bottom: 1px solid var(--line); }
+
+.topic h2 {
+  grid-column: 1 / span 4;
+  font-size: clamp(1.35rem, 1.2rem + 0.5vw, 1.65rem);
+  font-stretch: 84%;
+  line-height: 1.15;
+}
+
+.topic__body { grid-column: 5 / span 7; max-width: 44rem; }
+.topic__body ul { margin-top: 1rem; padding-left: 1.25rem; }
+.topic__body li + li { margin-top: 0.45rem; }
+.topic__body li::marker { color: var(--ink-muted); }
+
+.topic__links { padding-left: 0 !important; list-style: none; }
+.topic__links li { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: baseline; }
+.topic__links a { font-weight: 600; }
+.topic__links .muted { font-size: 0.9375rem; }
+
+@media (max-width: 759px) {
+  .topic h2, .topic__body { grid-column: 1 / -1; }
+}
+
+/* ------------------------------------------------------------------ updates (generated from content/updates) */
+
+.update-list { list-style: none; }
+.update-list__item { padding-block: 1.75rem; border-top: 1px solid var(--line); }
+.update-list__item:last-child { border-bottom: 1px solid var(--line); }
+.update-list__item time { color: var(--ink-muted); font-size: 0.875rem; }
+.update-list__item h2 {
+  margin-top: 0.35rem;
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+  font-stretch: 82%;
+}
+.update-list__item h2 a { text-decoration: none; }
+.update-list__item h2 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.update-list__item p { margin-top: 0.5rem; max-width: 60ch; }

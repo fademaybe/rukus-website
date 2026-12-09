@@ -1,0 +1,146 @@
+/* RUKUS website: home page. */
+
+/* The large logo in the hero is the page's heading, so the small header logo would repeat it. */
+.page-home .site-header__brand { visibility: hidden; }
+
+/* ------------------------------------------------------------------ hero */
+
+.hero { padding-top: clamp(1rem, 3vw, 2.5rem); }
+
+.hero__grid { row-gap: 3rem; align-items: center; }
+
+.hero__text { grid-column: 1 / span 5; }
+
+.hero__title { margin: 0 0 clamp(2rem, 3.5vw, 2.75rem); }
+.hero__title img { width: min(100%, 29rem); }
+
+.hero__lead { max-width: 24ch; }
+.hero__body { margin-top: 1.25rem; max-width: 40ch; }
+
+.hero__status { margin-top: 2.25rem; }
+.hero__status-note { margin-top: 0.35rem; padding-left: 1.2rem; max-width: 40ch; }
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 2.25rem;
+}
+
+.hero__art { grid-column: 7 / -1; }
+.hero__art .figure picture { max-height: calc(100vh - 7rem); aspect-ratio: 1; }
+.hero__art .figure img { height: 100%; object-fit: cover; }
+.hero__art figcaption { text-align: right; }
+
+@media (max-width: 899px) {
+  .hero__text, .hero__art { grid-column: 1 / -1; }
+  .hero__art .figure picture { max-height: none; }
+  .hero__art figcaption { text-align: left; }
+}
+
+/* ------------------------------------------------------------------ how a round plays */
+
+.rounds__head { grid-column: 1 / span 4; align-self: start; position: sticky; top: 2rem; }
+.rounds__head p { margin-top: 1.25rem; max-width: 30ch; }
+
+.rounds__steps { grid-column: 6 / -1; list-style: none; }
+
+.rounds__step {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 0.4rem var(--gap);
+  padding-block: 1.6rem 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.rounds__step:last-child { border-bottom: 1px solid var(--line); }
+
+.rounds__num {
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.9;
+}
+
+.rounds__step h3 {
+  font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+  font-stretch: 84%;
+  line-height: 1.12;
+}
+
+@media (max-width: 1099px) {
+  .rounds__head { grid-column: 1 / -1; margin-bottom: 2.5rem; position: static; }
+  .rounds__steps { grid-column: 1 / -1; }
+}
+
+@media (max-width: 639px) {
+  .rounds__step { grid-template-columns: 2.5rem minmax(0, 1fr); }
+  .rounds__step p { grid-column: 2; }
+}
+
+/* ------------------------------------------------------------------ captures */
+
+.captures__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.captures__grid { row-gap: var(--gap); }
+.captures__main { grid-column: 1 / span 8; }
+.captures__side { grid-column: 9 / -1; display: grid; gap: var(--gap); align-content: start; }
+
+.captures__note { margin-top: 0.75rem; max-width: 52ch; }
+
+@media (max-width: 899px) {
+  .captures__main, .captures__side { grid-column: 1 / -1; }
+  .captures__side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 559px) {
+  .captures__side { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ------------------------------------------------------------------ further reading */
+
+.more__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem var(--gap);
+  list-style: none;
+}
+
+.more__link {
+  display: block;
+  height: 100%;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-strong);
+  text-decoration: none;
+  transition: border-color 0.25s ease;
+}
+.more__link:hover { border-top-color: var(--accent); }
+
+.more__title {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.25rem);
+  font-weight: 720;
+  font-stretch: 78%;
+  line-height: 1.05;
+}
+
+.more__text {
+  display: block;
+  margin-top: 0.6rem;
+  max-width: 32ch;
+  color: var(--ink-muted);
+  font-size: 0.96875rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 759px) {
+  .more__list { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}
