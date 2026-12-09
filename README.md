@@ -58,8 +58,8 @@ platform runs nothing.
 
 Styles are in `assets/css/`: `base.css` (colours, type, layout, header, footer, figures, the image
 viewer), plus one file per kind of page (`home.css`, `game.css`, `media.css`, `doc.css`). Scripts are
-in `assets/js/`: `site.js` (mobile menu, image fade-in) and `viewer.js` (full-size image viewer).
-Everything works without JavaScript.
+in `assets/js/`: `site.js` (mobile menu, JPEG fallback, image fade-in) and `viewer.js` (full-size
+image viewer). Everything works without JavaScript.
 
 ## Add screenshots
 
@@ -72,7 +72,8 @@ three widths each, from `assets/img/<group>/`.
    python3 tools/images.py photo path/to/capture.png assets/img/underpark/new-name --widths 640,1280
    ```
 
-   This needs macOS `sips`, `ffmpeg` and `cjpeg` (`brew install ffmpeg jpeg-turbo`).
+   This needs `ffmpeg` with the libsvtav1 encoder and `cjpeg` (`brew install ffmpeg jpeg-turbo`;
+   Homebrew's ffmpeg includes libsvtav1).
 2. Add an entry to the right group in `content/media.json`: `id` (`underpark/new-name`), `place`,
    `caption` and `alt` (describe what's in the picture for someone who can't see it). Groups can be
    added too; `layout` is `grid`, `single` or `row`.

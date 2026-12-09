@@ -15,8 +15,9 @@ Commands
   python3 tools/images.py og KEY_ART_PNG
       Writes assets/og/rukus-og.jpg (1200x630, light logo on the left).
 
-Needs macOS `sips` (AVIF), `ffmpeg` (resize, flatten, compose) and `cjpeg`
-(libjpeg-turbo or mozjpeg). Homebrew: `brew install ffmpeg jpeg-turbo`.
+Needs `ffmpeg` and `ffprobe` with the libsvtav1 encoder (resize, flatten, compose,
+AVIF) and `cjpeg` (libjpeg-turbo or mozjpeg). Homebrew: `brew install ffmpeg jpeg-turbo`
+(Homebrew's ffmpeg includes libsvtav1).
 """
 
 from __future__ import annotations
@@ -29,7 +30,10 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-AVIF_QUALITY = "60"   # sips formatOptions; 60 keeps texture detail at ~25 KB per 1280 px capture
+# Each AVIF is a single AV1 image made by ffmpeg's libsvtav1. Don't make them with macOS `sips`:
+# it stores anything wider than 512 px as a grid of 512 px tiles, and Waterfox (Gecko, the Firefox
+# engine) shows those as broken images.
+AVIF_CRF = "24"       # libsvtav1 quality; about 25 KB per 1280 px capture
 JPEG_QUALITY = "80"
 BACKGROUND = "0x0d0d0c"  # site background, used when flattening transparent images
 LOGO_LIGHT = (0xF2, 0xF0, 0xE9)  # the off-white of the logo on the RUKUS app icon
@@ -46,16 +50,24 @@ def run(*args: str) -> None:
     subprocess.run(args, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
 
+def need_encoder(name: str) -> None:
+    encoders = subprocess.run(["ffmpeg", "-hide_banner", "-encoders"], capture_output=True, text=True).stdout
+    if f" {name} " not in encoders:
+        sys.exit(f"images.py: this ffmpeg has no '{name}' encoder (see the docstring for requirements)")
+
+
 def size_of(path: Path) -> tuple[int, int]:
-    out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(path)],
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                          "stream=width,height", "-of", "csv=p=0:s=x", str(path)],
                          check=True, capture_output=True, text=True).stdout
-    values = [int(line.split(":")[1]) for line in out.splitlines() if "pixel" in line]
-    return values[0], values[1]
+    width, height = out.split()[0].split("x")
+    return int(width), int(height)
 
 
 def photo(source: Path, out_base: Path, widths: list[int]) -> None:
-    for tool in ("ffmpeg", "cjpeg", "sips"):
+    for tool in ("ffmpeg", "ffprobe", "cjpeg"):
         need(tool)
+    need_encoder("libsvtav1")
     src_w, _ = size_of(source)
     targets = sorted({w for w in widths if w <= src_w} or {src_w})
     out_base.parent.mkdir(parents=True, exist_ok=True)
@@ -73,7 +85,11 @@ def photo(source: Path, out_base: Path, widths: list[int]) -> None:
             jpg = out_base.with_name(f"{out_base.name}-{w}.jpg")
             avif = out_base.with_name(f"{out_base.name}-{w}.avif")
             run("cjpeg", "-quality", JPEG_QUALITY, "-progressive", "-optimize", "-outfile", str(jpg), str(ppm))
-            run("sips", "-s", "format", "avif", "-s", "formatOptions", AVIF_QUALITY, str(png), "--out", str(avif))
+            # Full-range BT.601 YUV 4:2:0 tagged as sRGB, the usual AVIF settings for photos.
+            to_yuv = ("scale=out_color_matrix=bt601:out_range=full,format=yuv420p,"
+                      "setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=smpte170m:range=pc")
+            run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(png), "-vf", to_yuv,
+                "-c:v", "libsvtav1", "-preset", "4", "-crf", AVIF_CRF, "-frames:v", "1", "-f", "avif", str(avif))
             print(f"{jpg.relative_to(ROOT)}  {jpg.stat().st_size // 1024} KB   "
                   f"{avif.relative_to(ROOT)}  {avif.stat().st_size // 1024} KB")
 
