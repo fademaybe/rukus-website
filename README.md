@@ -17,7 +17,7 @@ the pages (header, footer, image markup) in sync.
 | `/media/` | `media/index.html` | Key art and development captures, with a full-size viewer |
 | `/support/` | `support/index.html` | Help, bug reports, community, safety, policies |
 | `/privacy/` | `privacy/index.html` | Privacy Policy, version 1.1 (wording unchanged from the original page) |
-| `/terms/` | `terms/index.html` | Terms of Service: **draft, not in effect**, hidden from search engines |
+| `/terms/` | `terms/index.html` | Terms of Service |
 | `/updates/` | generated | Only exists once there is a real post (see below) |
 | any missing URL | `404.html` | |
 
@@ -116,8 +116,7 @@ Page links are relative, so the site works at any address. Only the canonical an
 end with `/`). After changing it, run the build and commit.
 
 Search engines only read `robots.txt` at the root of a domain, so on `fademaybe.github.io/rukus-website/`
-it has no effect; it starts working with a custom domain or on Cloudflare. The Terms page carries its
-own `noindex` tag while it's a draft.
+it has no effect; it starts working with a custom domain or on Cloudflare.
 
 ## Assets
 
